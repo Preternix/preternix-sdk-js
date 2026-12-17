@@ -1,0 +1,67 @@
+{
+  "name": "@preternix/sdk",
+  "version": "1.0.0",
+  "description": "Call 17 Apify Actors from TypeScript or JavaScript with typed inputs, per-run spend caps and paginated results. No runtime dependencies.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./compat": {
+      "types": "./dist/vendor/preternix_compat.d.mts",
+      "default": "./dist/vendor/preternix_compat.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "sdk",
+    "web-scraping",
+    "google-maps-scraper",
+    "instagram-scraper",
+    "tiktok-scraper",
+    "youtube-transcript",
+    "linkedin-jobs",
+    "reddit-scraper",
+    "amazon-scraper",
+    "facebook-scraper",
+    "meta-ad-library",
+    "google-search"
+  ],
+  "author": "Preternix",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeepMine-Research/preternix-sdk-js.git"
+  },
+  "homepage": "https://github.com/DeepMine-Research/preternix-sdk-js#readme",
+  "bugs": {
+    "url": "https://github.com/DeepMine-Research/preternix-sdk-js/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
