@@ -48,11 +48,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DeepMine-Research/preternix-sdk-js.git"
+    "url": "git+https://github.com/Preternix/preternix-sdk-js.git"
   },
-  "homepage": "https://github.com/DeepMine-Research/preternix-sdk-js#readme",
+  "homepage": "https://github.com/Preternix/preternix-sdk-js#readme",
   "bugs": {
-    "url": "https://github.com/DeepMine-Research/preternix-sdk-js/issues"
+    "url": "https://github.com/Preternix/preternix-sdk-js/issues"
   },
   "publishConfig": {
     "access": "public"
