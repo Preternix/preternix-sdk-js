@@ -3,7 +3,7 @@
 import type { CallOptions, DatasetItem } from '../options.js';
 import type { Run } from '../run.js';
 import type { ActorName } from './catalog.js';
-import type { AmazonProductsInput, FacebookCommentsInput, FacebookPostsInput, GoogleMapsReviewsInput, GoogleMapsSearchInput, GoogleSearchInput, InstagramProfilesInput, InstagramReelsSearchInput, InstagramScrapeInput, LinkedInJobsInput, MetaAdsSearchInput, RedditSearchInput, TikTokCommentsInput, TikTokScrapeInput, TikTokSearchInput, YouTubeScrapeInput, YouTubeTranscriptsInput } from './inputs.js';
+import type { AmazonProductsInput, FacebookCommentsInput, FacebookPostsInput, GoogleJobsInput, GoogleMapsReviewsInput, GoogleMapsSearchInput, GoogleSearchInput, InstagramProfilesInput, InstagramReelsSearchInput, InstagramRelatedInput, InstagramScrapeInput, JobBoardsInput, LinkedInJobsInput, MetaAdsSearchInput, RedditCommentsInput, RedditSearchInput, RedditSubredditsInput, TikTokCommentsInput, TikTokScrapeInput, TikTokSearchInput, YouTubeCaptionsInput, YouTubeScrapeInput, YouTubeTranscriptsInput } from './inputs.js';
 
 /** Starts one Actor run. Used by every method below. */
 export type Invoke = (name: ActorName, input: object | undefined, options: CallOptions<ActorName> | undefined) => Promise<Run<DatasetItem>>;
@@ -34,6 +34,11 @@ export interface InstagramResource {
    * Price per 1,000 profile rows: $0.59 on the Free plan, $0.45 on Business.
    */
   profiles(input?: InstagramProfilesInput, options?: CallOptions<"instagram-profile-scraper">): Promise<Run<DatasetItem>>;
+  /**
+   * Runs Instagram Related Profiles Scraper (`deepmine/instagram-related-profiles`) by its immutable Actor ID `niC7VIZ1k3kvCIDvp`.
+   * Price per 1,000 profile rows: $0.79 on the Free plan, $0.59 on Business.
+   */
+  related(input?: InstagramRelatedInput, options?: CallOptions<"instagram-related-profiles">): Promise<Run<DatasetItem>>;
 }
 
 /** Instagram Reels by keyword, profile or URL. */
@@ -76,6 +81,11 @@ export interface YoutubeResource {
    * Price per 1,000 transcript rows: $0.39 on the Free plan, $0.29 on Business.
    */
   transcripts(input?: YouTubeTranscriptsInput, options?: CallOptions<"youtube-transcript-scraper">): Promise<Run<DatasetItem>>;
+  /**
+   * Runs YouTube Captions API (`deepmine/youtube-captions-api`) by its immutable Actor ID `NT1UycXdUM4S3eSxK`.
+   * Price per 1,000 transcript rows: $0.39 on the Free plan, $0.29 on Business.
+   */
+  captions(input?: YouTubeCaptionsInput, options?: CallOptions<"youtube-captions-api">): Promise<Run<DatasetItem>>;
 }
 
 /** LinkedIn job listings. */
@@ -87,6 +97,20 @@ export interface LinkedinResource {
   jobs(input?: LinkedInJobsInput, options?: CallOptions<"linkedin-jobs-search">): Promise<Run<DatasetItem>>;
 }
 
+/** Jobs from Google Jobs, or from 12 job boards in one run. */
+export interface JobsResource {
+  /**
+   * Runs Google Jobs Scraper (`deepmine/google-jobs-scraper`) by its immutable Actor ID `VPN5NmiGYyJmwG9Xd`.
+   * Price per 1,000 job rows: $0.25 on the Free plan, $0.19 on Business.
+   */
+  google(input: GoogleJobsInput, options?: CallOptions<"google-jobs-scraper">): Promise<Run<DatasetItem>>;
+  /**
+   * Runs All-in-One Job Board Scraper (`deepmine/all-in-one-job-board-scraper`) by its immutable Actor ID `3e5hxoFyQQTjDtR0A`.
+   * Price per 1,000 job rows: $0.19 on the Free plan, $0.15 on Business.
+   */
+  boards(input?: JobBoardsInput, options?: CallOptions<"all-in-one-job-board-scraper">): Promise<Run<DatasetItem>>;
+}
+
 /** Reddit posts, comments, communities and users. */
 export interface RedditResource {
   /**
@@ -94,6 +118,16 @@ export interface RedditResource {
    * Price per 1,000 result rows: $0.07 on the Free plan, $0.05 on Business.
    */
   search(input?: RedditSearchInput, options?: CallOptions<"reddit-scraper">): Promise<Run<DatasetItem>>;
+  /**
+   * Runs Reddit Comments Scraper (`deepmine/reddit-comments-scraper`) by its immutable Actor ID `ahyFINjmc7xFdFeLg`.
+   * Price per 1,000 result rows: $0.15 on the Free plan, $0.12 on Business.
+   */
+  comments(input?: RedditCommentsInput, options?: CallOptions<"reddit-comments-scraper">): Promise<Run<DatasetItem>>;
+  /**
+   * Runs Subreddit Scraper (`deepmine/subreddit-scraper`) by its immutable Actor ID `sh3I1h9R7jsOPPUOt`.
+   * Price per 1,000 result rows: $0.07 on the Free plan, $0.05 on Business.
+   */
+  subreddits(input?: RedditSubredditsInput, options?: CallOptions<"subreddit-scraper">): Promise<Run<DatasetItem>>;
 }
 
 /** Amazon products, offers and sellers. */
@@ -144,6 +178,7 @@ export interface Resources {
   readonly tiktok: TiktokResource;
   readonly youtube: YoutubeResource;
   readonly linkedin: LinkedinResource;
+  readonly jobs: JobsResource;
   readonly reddit: RedditResource;
   readonly amazon: AmazonResource;
   readonly facebook: FacebookResource;
@@ -159,6 +194,7 @@ export function createResources(invoke: Invoke): Resources {
   const instagram: InstagramResource = {
     scrape: (input, options) => invoke("instagram-scraper", input, options as CallOptions<ActorName> | undefined),
     profiles: (input, options) => invoke("instagram-profile-scraper", input, options as CallOptions<ActorName> | undefined),
+    related: (input, options) => invoke("instagram-related-profiles", input, options as CallOptions<ActorName> | undefined),
   };
   const instagramReels: InstagramReelsResource = {
     search: (input, options) => invoke("instagram-reels-search", input, options as CallOptions<ActorName> | undefined),
@@ -171,12 +207,19 @@ export function createResources(invoke: Invoke): Resources {
   const youtube: YoutubeResource = {
     scrape: (input, options) => invoke("youtube-scraper", input, options as CallOptions<ActorName> | undefined),
     transcripts: (input, options) => invoke("youtube-transcript-scraper", input, options as CallOptions<ActorName> | undefined),
+    captions: (input, options) => invoke("youtube-captions-api", input, options as CallOptions<ActorName> | undefined),
   };
   const linkedin: LinkedinResource = {
     jobs: (input, options) => invoke("linkedin-jobs-search", input, options as CallOptions<ActorName> | undefined),
   };
+  const jobs: JobsResource = {
+    google: (input, options) => invoke("google-jobs-scraper", input, options as CallOptions<ActorName> | undefined),
+    boards: (input, options) => invoke("all-in-one-job-board-scraper", input, options as CallOptions<ActorName> | undefined),
+  };
   const reddit: RedditResource = {
     search: (input, options) => invoke("reddit-scraper", input, options as CallOptions<ActorName> | undefined),
+    comments: (input, options) => invoke("reddit-comments-scraper", input, options as CallOptions<ActorName> | undefined),
+    subreddits: (input, options) => invoke("subreddit-scraper", input, options as CallOptions<ActorName> | undefined),
   };
   const amazon: AmazonResource = {
     products: (input, options) => invoke("amazon-scraper", input, options as CallOptions<ActorName> | undefined),
@@ -198,6 +241,7 @@ export function createResources(invoke: Invoke): Resources {
     tiktok: Object.freeze(tiktok),
     youtube: Object.freeze(youtube),
     linkedin: Object.freeze(linkedin),
+    jobs: Object.freeze(jobs),
     reddit: Object.freeze(reddit),
     amazon: Object.freeze(amazon),
     facebook: Object.freeze(facebook),

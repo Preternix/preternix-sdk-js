@@ -221,6 +221,75 @@ export interface InstagramProfilesInput {
   readonly proxyConfiguration?: ProxyConfiguration;
 }
 
+/** Input of Instagram Related Profiles Scraper (`deepmine/instagram-related-profiles`, Actor ID `niC7VIZ1k3kvCIDvp`). */
+export interface InstagramRelatedInput {
+  readonly usernames?: readonly InputItem[];
+  /** Default: "related". */
+  readonly mode?: "related" | "profiles";
+  readonly seedDatasetId?: string;
+  /** Default: 1. From 1 to 11. */
+  readonly maxDepth?: number;
+  /** Default: 500. Minimum 1. */
+  readonly maxResultsPerProfile?: number;
+  /** Default: true. */
+  readonly includeStats?: boolean;
+  /** Default: true. */
+  readonly includeDetails?: boolean;
+  /** Default: "instagram". */
+  readonly sortBy?: "instagram" | "bestMatch";
+  /** From 0 to 100. */
+  readonly minSimilarityScore?: number;
+  /** Default: 1. From 1 to 1000. */
+  readonly minSeedOverlap?: number;
+  /** Default: false. */
+  readonly taggedNetworkFallback?: boolean;
+  /** Minimum 0. */
+  readonly minFollowers?: number;
+  /** Minimum 0. */
+  readonly maxFollowers?: number;
+  /** Minimum 0. */
+  readonly minPosts?: number;
+  /** Minimum 0. */
+  readonly maxPosts?: number;
+  /** Minimum 0. */
+  readonly minEngagementRate?: number;
+  /** Minimum 0. */
+  readonly maxEngagementRate?: number;
+  /** Minimum 0. */
+  readonly minMedianEngagementRate?: number;
+  /** From 0 to 10000. */
+  readonly minPostsInPeriod?: number;
+  /** Default: 30. From 1 to 30. */
+  readonly postsCheckPeriodDays?: number;
+  /** From 0 to 3650. */
+  readonly lastPostDays?: number;
+  /** From 0 to 3650. */
+  readonly lastReelDays?: number;
+  readonly isVerified?: "yes" | "no";
+  readonly isPrivate?: "yes" | "no";
+  readonly isBusinessAccount?: "yes" | "no";
+  readonly bioKeywords?: readonly InputItem[];
+  readonly profileCategories?: readonly InputItem[];
+  readonly hasWebsite?: "yes" | "no";
+  readonly profileLanguage?: readonly InputItem[];
+  /** Default: false. */
+  readonly keepUnknownLanguage?: boolean;
+  /** Default: 10000. Minimum 1. */
+  readonly maxResults?: number;
+  /** Default: true. */
+  readonly includeReels?: boolean;
+  /** Default: false. */
+  readonly includeLatestPosts?: boolean;
+  /** Default: false. */
+  readonly includeActivityMetrics?: boolean;
+  /** Default: false. */
+  readonly includeContactDetails?: boolean;
+  /** Default: 2.5. From 1 to 60. */
+  readonly contactSearchSeconds?: number;
+  /** Default: {"useApifyProxy": true}. */
+  readonly proxyConfiguration?: ProxyConfiguration;
+}
+
 /** Input of TikTok Scraper (`deepmine/tiktok-scraper`, Actor ID `vWLDh80tLmggRWba3`). */
 export interface TikTokScrapeInput {
   readonly startUrls?: readonly InputItem[];
@@ -434,6 +503,33 @@ export interface YouTubeTranscriptsInput {
   readonly proxyConfiguration?: ProxyConfiguration;
 }
 
+/** Input of YouTube Captions API (`deepmine/youtube-captions-api`, Actor ID `NT1UycXdUM4S3eSxK`). */
+export interface YouTubeCaptionsInput {
+  readonly urls?: readonly InputItem[];
+  /** Default: 20. From 1 to 10000. */
+  readonly maxVideos?: number;
+  readonly languages?: readonly InputItem[];
+  /** Default: "segments". */
+  readonly outputFormat?: "segments" | "text" | "srt" | "vtt";
+  readonly searchQueries?: readonly InputItem[];
+  /** Default: "machine". */
+  readonly translation?: "machine" | "youtube" | "none";
+  /** Default: "any". */
+  readonly captionType?: "any" | "manual" | "auto";
+  /** Default: false. */
+  readonly searchShortsOnly?: boolean;
+  readonly publishedAfter?: string;
+  readonly publishedBefore?: string;
+  /** Default: true. */
+  readonly includeEngagement?: boolean;
+  /** Default: false. */
+  readonly includeWordTimings?: boolean;
+  /** Default: 32. From 1 to 32. */
+  readonly maxConcurrency?: number;
+  /** Default: {"useApifyProxy": true}. */
+  readonly proxyConfiguration?: ProxyConfiguration;
+}
+
 /** Input of LinkedIn Jobs Scraper (`deepmine/linkedin-jobs-search`, Actor ID `0IXbIKrdAJaQ1rQVM`). */
 export interface LinkedInJobsInput {
   readonly keywords?: string;
@@ -489,6 +585,42 @@ export interface LinkedInJobsInput {
   readonly geoId?: string;
   /** Default: {"useApifyProxy": true}. */
   readonly proxyConfiguration?: ProxyConfiguration;
+}
+
+/** Input of Google Jobs Scraper (`deepmine/google-jobs-scraper`, Actor ID `VPN5NmiGYyJmwG9Xd`). */
+export interface GoogleJobsInput {
+  readonly queries: readonly InputItem[];
+  readonly location?: string;
+  /** Default: "us". */
+  readonly countryCode?: string;
+  /** Default: "en". */
+  readonly languageCode?: string;
+  /** Default: "any". */
+  readonly datePosted?: "any" | "today" | "3days" | "week" | "month";
+  readonly jobType?: "any" | "Full-time" | "Part-time" | "Contract" | "Internship" | "Temporary" | "Freelance";
+  /** Default: false. */
+  readonly remoteOnly?: boolean;
+  /** Default: 100. Minimum 1. */
+  readonly maxResultsPerQuery?: number;
+  /** Minimum 1. */
+  readonly maxResults?: number;
+}
+
+/** Input of All-in-One Job Board Scraper (`deepmine/all-in-one-job-board-scraper`, Actor ID `3e5hxoFyQQTjDtR0A`). */
+export interface JobBoardsInput {
+  /** Default: ["all"]. */
+  readonly boards?: readonly ("all" | "major" | "remoteok" | "remotive" | "himalayas" | "arbeitnow" | "weworkremotely" | "linkedin" | "indeed" | "glassdoor" | "google_jobs" | "greenhouse" | "lever" | "ashby")[];
+  /** Default: "any". */
+  readonly jobType?: "any" | "full-time" | "part-time" | "contract" | "internship";
+  readonly keywords?: readonly InputItem[];
+  readonly location?: string;
+  /** Default: false. */
+  readonly remoteOnly?: boolean;
+  readonly companyCareerUrls?: readonly InputItem[];
+  /** Default: "any". */
+  readonly datePosted?: "any" | "24h" | "7d" | "30d";
+  /** Default: 100. Minimum 1. */
+  readonly maxResults?: number;
 }
 
 /** Input of Reddit Scraper (`deepmine/reddit-scraper`, Actor ID `avf0RUdxmNzcfNrQL`). */
@@ -562,6 +694,81 @@ export interface RedditSearchInput {
   /** Default: true. */
   readonly includeCommunityRules?: boolean;
   readonly includeCommunityInfo?: boolean;
+  /** Default: {"useApifyProxy": true}. */
+  readonly proxyConfiguration?: ProxyConfiguration;
+}
+
+/** Input of Reddit Comments Scraper (`deepmine/reddit-comments-scraper`, Actor ID `ahyFINjmc7xFdFeLg`). */
+export interface RedditCommentsInput {
+  readonly startUrls?: readonly InputItem[];
+  /** Default: 1000. From 1 to 100000. */
+  readonly maxCommentsPerPost?: number;
+  /** Default: "confidence". */
+  readonly commentSort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa" | "best";
+  /** Default: 10. From 1 to 10. */
+  readonly commentDepth?: number;
+  /** Default: 100. From 1 to 100000. */
+  readonly maxItemsPerSource?: number;
+  /** Default: false. */
+  readonly nestedComments?: boolean;
+  readonly postedAfter?: string;
+  readonly postedBefore?: string;
+  readonly onlyCommentsNewerThan?: string;
+  /** Default: true. */
+  readonly includeNSFW?: boolean;
+  /** Default: false. */
+  readonly includeSentiment?: boolean;
+  /** Default: false. */
+  readonly includeLeadIntent?: boolean;
+  /** Minimum 1. */
+  readonly maxResults?: number;
+  /** Default: "standard". */
+  readonly outputFormat?: "standard" | "rag_markdown" | "default" | "rag-markdown";
+  readonly writeTables?: boolean;
+  /** Default: {"useApifyProxy": true}. */
+  readonly proxyConfiguration?: ProxyConfiguration;
+}
+
+/** Input of Subreddit Scraper (`deepmine/subreddit-scraper`, Actor ID `sh3I1h9R7jsOPPUOt`). */
+export interface RedditSubredditsInput {
+  readonly subreddits?: readonly InputItem[];
+  /** Default: "hot". */
+  readonly sort?: "hot" | "new" | "top" | "rising" | "controversial";
+  /** Default: "day". */
+  readonly time?: "hour" | "day" | "week" | "month" | "year" | "all";
+  /** Default: 100. From 1 to 100000. */
+  readonly maxItemsPerSource?: number;
+  /** Default: false. */
+  readonly includeComments?: boolean;
+  /** Default: 100. From 1 to 100000. */
+  readonly maxCommentsPerPost?: number;
+  /** Default: 10. From 1 to 10. */
+  readonly commentDepth?: number;
+  /** Default: "confidence". */
+  readonly commentSort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa" | "best";
+  readonly postedAfter?: string;
+  readonly postedBefore?: string;
+  /** From -100000 to 10000000. */
+  readonly minScore?: number;
+  /** Default: true. */
+  readonly includeNSFW?: boolean;
+  readonly flair?: string;
+  /** Minimum 0. */
+  readonly minComments?: number;
+  /** Minimum 0. */
+  readonly maxNumComments?: number;
+  /** Default: false. */
+  readonly moderatorsOnly?: boolean;
+  readonly filterKeywords?: readonly InputItem[];
+  readonly excludeKeywords?: readonly InputItem[];
+  /** Default: false. */
+  readonly includeSentiment?: boolean;
+  /** Default: false. */
+  readonly includeLeadIntent?: boolean;
+  /** From 1 to 10000000. */
+  readonly maxResults?: number;
+  /** Default: "standard". */
+  readonly outputFormat?: "standard" | "rag_markdown" | "default" | "rag-markdown";
   /** Default: {"useApifyProxy": true}. */
   readonly proxyConfiguration?: ProxyConfiguration;
 }
@@ -743,13 +950,19 @@ export interface ActorInputs {
   "instagram-scraper": InstagramScrapeInput;
   "instagram-reels-search": InstagramReelsSearchInput;
   "instagram-profile-scraper": InstagramProfilesInput;
+  "instagram-related-profiles": InstagramRelatedInput;
   "tiktok-scraper": TikTokScrapeInput;
   "tiktok-search-api": TikTokSearchInput;
   "tiktok-comments-scraper": TikTokCommentsInput;
   "youtube-scraper": YouTubeScrapeInput;
   "youtube-transcript-scraper": YouTubeTranscriptsInput;
+  "youtube-captions-api": YouTubeCaptionsInput;
   "linkedin-jobs-search": LinkedInJobsInput;
+  "google-jobs-scraper": GoogleJobsInput;
+  "all-in-one-job-board-scraper": JobBoardsInput;
   "reddit-scraper": RedditSearchInput;
+  "reddit-comments-scraper": RedditCommentsInput;
+  "subreddit-scraper": RedditSubredditsInput;
   "amazon-scraper": AmazonProductsInput;
   "facebook-posts-scraper": FacebookPostsInput;
   "facebook-comments-scraper": FacebookCommentsInput;

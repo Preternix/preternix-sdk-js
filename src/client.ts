@@ -175,7 +175,10 @@ export class PreternixClient {
     const compatActor = options?.compatActor;
     if (compatActor !== undefined && !info.compatActors.includes(compatActor)) {
       throw new PreternixValidationError(
-        `compatActor ${String(compatActor)} has no column map for ${info.storeName}. Available: ${info.compatActors.join(', ')}.`);
+        `compatActor ${String(compatActor)} has no column map for ${info.storeName}. Available: ${info.compatActors.join(', ') || 'none'}.`);
+    }
+    if (compat && info.compatActors.length === 0) {
+      throw new PreternixValidationError(`${info.storeName} has no column map, so compat is not available. Run it without compat.`);
     }
     return this.#start(info, body, run, { compat, compatActor: compat ? compatActor ?? info.compatActors[0] : compatActor, inputWarnings: [] });
   }
