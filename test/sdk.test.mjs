@@ -33,20 +33,26 @@ const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const CASES = readJson(join(HERE, 'fixtures/cases.json'));
 const GOLDEN = readJson(join(HERE, 'fixtures/golden.json'));
 
-// The 17 Preternix Actors: SDK method, Store name, immutable Actor ID, list price per 1,000 rows (Free, Business).
+// The 23 Preternix Actors: SDK method, Store name, immutable Actor ID, list price per 1,000 rows (Free, Business).
 const EXPECTED = [
   ['googleMaps', 'search', 'google-maps-scraper', 'tCSAxbHnQ5BBxJOFK', 0.07, 0.05],
   ['googleMaps', 'reviews', 'google-maps-reviews-scraper', 'ncYI1IULrE3QcWDZj', 0.035, 0.025],
   ['instagram', 'scrape', 'instagram-scraper', 'wUmOKV5HV0IaQ4r4d', 0.12, 0.09],
   ['instagramReels', 'search', 'instagram-reels-search', 'snzcjRT2aFXVctn7N', 0.65, 0.49],
   ['instagram', 'profiles', 'instagram-profile-scraper', '1KZWzXLQKCUEM7zyC', 0.59, 0.45],
+  ['instagram', 'related', 'instagram-related-profiles', 'niC7VIZ1k3kvCIDvp', 0.79, 0.59],
   ['tiktok', 'scrape', 'tiktok-scraper', 'vWLDh80tLmggRWba3', 0.25, 0.19],
   ['tiktok', 'search', 'tiktok-search-api', '1SpIR6vF0cL8oUfaU', 0.24, 0.17],
   ['tiktok', 'comments', 'tiktok-comments-scraper', 'ta2wlC3ylMM9Gio8v', 0.15, 0.1],
   ['youtube', 'scrape', 'youtube-scraper', '5VwXmeTWZgeo0fxXf', 0.25, 0.19],
   ['youtube', 'transcripts', 'youtube-transcript-scraper', 'OWaOXhgz5ctv4lyHA', 0.39, 0.29],
+  ['youtube', 'captions', 'youtube-captions-api', 'NT1UycXdUM4S3eSxK', 0.39, 0.29],
   ['linkedin', 'jobs', 'linkedin-jobs-search', '0IXbIKrdAJaQ1rQVM', 0.055, 0.049],
+  ['jobs', 'google', 'google-jobs-scraper', 'VPN5NmiGYyJmwG9Xd', 0.25, 0.19],
+  ['jobs', 'boards', 'all-in-one-job-board-scraper', '3e5hxoFyQQTjDtR0A', 0.19, 0.15],
   ['reddit', 'search', 'reddit-scraper', 'avf0RUdxmNzcfNrQL', 0.07, 0.05],
+  ['reddit', 'comments', 'reddit-comments-scraper', 'ahyFINjmc7xFdFeLg', 0.15, 0.12],
+  ['reddit', 'subreddits', 'subreddit-scraper', 'sh3I1h9R7jsOPPUOt', 0.07, 0.05],
   ['amazon', 'products', 'amazon-scraper', 'GsN8igy4o34xIpKM8', 0.25, 0.19],
   ['facebook', 'posts', 'facebook-posts-scraper', 'XGivOUAkUfVQgA5h9', 0.69, 0.49],
   ['facebook', 'comments', 'facebook-comments-scraper', 'zr30S8WDFvgRPbIBF', 0.15, 0.12],
@@ -153,12 +159,12 @@ test('T03 maps HTTP 401 and 403 to PreternixAuthError without retries and hides 
 test('T04 every method starts its Actor by immutable Actor ID', async () => {
   await withMock({}, async (mock, client) => {
     for (const [res, method, , id] of EXPECTED) {
-      const input = method === 'search' && res === 'googleSearch' ? { queries: ['coffee'] } : {};
+      const input = (method === 'search' && res === 'googleSearch') || (res === 'jobs' && method === 'google') ? { queries: ['coffee'] } : {};
       const run = await client[res][method](input, { waitSecs: 0 });
       assert.equal(run.actorId, id);
       assert.equal(starts(mock).at(-1).path, `/v2/acts/${id}/runs`);
     }
-    assert.equal(starts(mock).length, 17);
+    assert.equal(starts(mock).length, 23);
     for (const ref of ['google-maps-scraper', 'deepmine/google-maps-scraper', 'deepmine~google-maps-scraper', 'tCSAxbHnQ5BBxJOFK', 'https://apify.com/deepmine/google-maps-scraper']) {
       await client.actor(ref).start({ searchStringsArray: ['cafe'] });
       assert.equal(starts(mock).at(-1).path, '/v2/acts/tCSAxbHnQ5BBxJOFK/runs');
@@ -168,8 +174,8 @@ test('T04 every method starts its Actor by immutable Actor ID', async () => {
   });
 });
 
-test('T05 catalog matches the 17 Actor IDs, 20 previous Actors and Dec 17 prices', () => {
-  assert.equal(Object.keys(ACTORS).length, 17);
+test('T05 catalog matches the 23 Actor IDs, 20 previous Actors and Dec 17 prices', () => {
+  assert.equal(Object.keys(ACTORS).length, 23);
   assert.equal(Object.keys(PREVIOUS_ACTORS).length, 20);
   for (const [res, method, name, id, free, business] of EXPECTED) {
     const a = ACTORS[name];
@@ -193,8 +199,10 @@ test('T05 catalog matches the 17 Actor IDs, 20 previous Actors and Dec 17 prices
     const p = PREVIOUS_ACTORS[r.rival];
     assert.deepEqual([p.actorId, p.replacedById, ACTORS[p.replacedBy].storeName], [r.rivalId, r.targetId, r.target]);
   }
+  const native = readJson(join(PKG, '..', 'tools', 'native-snapshot.json'));
   for (const a of Object.values(ACTORS)) {
-    const live = snap.actors[a.storeName];
+    const live = snap.actors[a.storeName] ?? native.actors[a.storeName];
+    assert.equal(a.compatActors.length === 0, a.storeName in native.actors, a.storeName);
     assert.equal(live.id, a.id);
     for (const [event, info] of Object.entries(live.pricing.events)) {
       for (const tier of ['FREE', 'BRONZE', 'SILVER', 'GOLD']) assert.equal(a.events[event].usd[tier], Number(info.usd[tier]));
@@ -536,4 +544,18 @@ test('T23 identifies itself with the SDK version in the User-Agent header', asyn
     await client.googleMaps.reviews({ placeIds: ['ChIJN1t_tDeuEmsRUsoyG83frY4'] }, { waitSecs: 0 });
     assert.equal(mock.requests[0].headers['user-agent'], `preternix-sdk-js/${VERSION} my-app/2.1`);
   }, { userAgent: 'my-app/2.1' });
+});
+
+test('T24 Actors without a column map run with Preternix columns and refuse compat before starting', async () => {
+  await withMock({}, async (mock, client) => {
+    for (const name of ['instagram-related-profiles', 'youtube-captions-api', 'reddit-comments-scraper', 'subreddit-scraper', 'google-jobs-scraper', 'all-in-one-job-board-scraper']) {
+      assert.deepEqual(ACTORS[name].compatActors, []);
+    }
+    await assert.rejects(client.reddit.comments({ startUrls: [{ url: 'https://www.reddit.com/r/a/comments/1/' }] }, { compat: 'rival' }), PreternixValidationError);
+    await assert.rejects(client.jobs.google({ queries: ['nurse'] }, { compat: 'merge' }), /no column map/);
+    assert.equal(starts(mock).length, 0);
+    const run = await client.youtube.captions({ urls: ['https://www.youtube.com/watch?v=9bZkp7q19f0'] }, { waitSecs: 0 });
+    assert.equal(run.actorId, 'NT1UycXdUM4S3eSxK');
+    assert.deepEqual(starts(mock).at(-1).query, { memory: '512', maxTotalChargeUsd: '5' });
+  });
 });

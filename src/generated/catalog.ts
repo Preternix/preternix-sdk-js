@@ -29,13 +29,19 @@ export type ActorName =
   | "instagram-scraper"
   | "instagram-reels-search"
   | "instagram-profile-scraper"
+  | "instagram-related-profiles"
   | "tiktok-scraper"
   | "tiktok-search-api"
   | "tiktok-comments-scraper"
   | "youtube-scraper"
   | "youtube-transcript-scraper"
+  | "youtube-captions-api"
   | "linkedin-jobs-search"
+  | "google-jobs-scraper"
+  | "all-in-one-job-board-scraper"
   | "reddit-scraper"
+  | "reddit-comments-scraper"
+  | "subreddit-scraper"
   | "amazon-scraper"
   | "facebook-posts-scraper"
   | "facebook-comments-scraper"
@@ -72,13 +78,19 @@ export interface CompatActors {
   "instagram-scraper": "apify/instagram-scraper";
   "instagram-reels-search": "apify/instagram-reel-scraper";
   "instagram-profile-scraper": "apify/instagram-profile-scraper";
+  "instagram-related-profiles": never;
   "tiktok-scraper": "clockworks/tiktok-scraper";
   "tiktok-search-api": "xmolodtsov/tiktok-search-scraper";
   "tiktok-comments-scraper": "clockworks/tiktok-comments-scraper";
   "youtube-scraper": "streamers/youtube-scraper";
   "youtube-transcript-scraper": "pintostudio/youtube-transcript-scraper";
+  "youtube-captions-api": never;
   "linkedin-jobs-search": "curious_coder/linkedin-jobs-scraper" | "valig/linkedin-jobs-scraper";
+  "google-jobs-scraper": never;
+  "all-in-one-job-board-scraper": never;
   "reddit-scraper": "trudax/reddit-scraper-lite" | "automation-lab/reddit-scraper";
+  "reddit-comments-scraper": never;
+  "subreddit-scraper": never;
   "amazon-scraper": "junglee/amazon-crawler";
   "facebook-posts-scraper": "apify/facebook-posts-scraper";
   "facebook-comments-scraper": "apify/facebook-comments-scraper";
@@ -112,7 +124,7 @@ export interface ActorInfo {
   /** Price of 1,000 rows in USD on each plan tier. */
   readonly pricePer1000Usd: Readonly<Record<PriceTier, number>>;
   readonly defaultMemoryMbytes: number;
-  /** Actors whose column names `compat` can return. The first is the default. */
+  /** Actors whose column names `compat` can return. The first is the default. Empty: no column map. */
   readonly compatActors: readonly PreviousActor[];
 }
 
@@ -197,6 +209,20 @@ export const ACTORS: Readonly<Record<ActorName, ActorInfo>> = Object.freeze({
     defaultMemoryMbytes: 512,
     compatActors: ["apify/instagram-profile-scraper"],
   },
+  "instagram-related-profiles": {
+    name: "instagram-related-profiles",
+    id: "niC7VIZ1k3kvCIDvp",
+    storeName: "deepmine/instagram-related-profiles",
+    title: "Instagram Related Profiles Scraper",
+    platform: "Instagram",
+    method: "instagram.related",
+    unit: "profile",
+    primaryEvent: "apify-default-dataset-item",
+    events: { "apify-default-dataset-item": { title: "Profile", primary: true, usd: { FREE: 0.00079, BRONZE: 0.00079, SILVER: 0.00069, GOLD: 0.00059 } } },
+    pricePer1000Usd: { FREE: 0.79, BRONZE: 0.79, SILVER: 0.69, GOLD: 0.59 },
+    defaultMemoryMbytes: 512,
+    compatActors: [],
+  },
   "tiktok-scraper": {
     name: "tiktok-scraper",
     id: "vWLDh80tLmggRWba3",
@@ -267,6 +293,20 @@ export const ACTORS: Readonly<Record<ActorName, ActorInfo>> = Object.freeze({
     defaultMemoryMbytes: 512,
     compatActors: ["pintostudio/youtube-transcript-scraper"],
   },
+  "youtube-captions-api": {
+    name: "youtube-captions-api",
+    id: "NT1UycXdUM4S3eSxK",
+    storeName: "deepmine/youtube-captions-api",
+    title: "YouTube Captions API",
+    platform: "YouTube",
+    method: "youtube.captions",
+    unit: "transcript",
+    primaryEvent: "apify-default-dataset-item",
+    events: { "apify-default-dataset-item": { title: "Transcript", primary: true, usd: { FREE: 0.00039, BRONZE: 0.00039, SILVER: 0.00035, GOLD: 0.00029 } } },
+    pricePer1000Usd: { FREE: 0.39, BRONZE: 0.39, SILVER: 0.35, GOLD: 0.29 },
+    defaultMemoryMbytes: 512,
+    compatActors: [],
+  },
   "linkedin-jobs-search": {
     name: "linkedin-jobs-search",
     id: "0IXbIKrdAJaQ1rQVM",
@@ -281,6 +321,34 @@ export const ACTORS: Readonly<Record<ActorName, ActorInfo>> = Object.freeze({
     defaultMemoryMbytes: 512,
     compatActors: ["curious_coder/linkedin-jobs-scraper", "valig/linkedin-jobs-scraper"],
   },
+  "google-jobs-scraper": {
+    name: "google-jobs-scraper",
+    id: "VPN5NmiGYyJmwG9Xd",
+    storeName: "deepmine/google-jobs-scraper",
+    title: "Google Jobs Scraper",
+    platform: "Google Jobs",
+    method: "jobs.google",
+    unit: "job",
+    primaryEvent: "apify-default-dataset-item",
+    events: { "apify-default-dataset-item": { title: "Job", primary: true, usd: { FREE: 0.00025, BRONZE: 0.00025, SILVER: 0.00022, GOLD: 0.00019 } } },
+    pricePer1000Usd: { FREE: 0.25, BRONZE: 0.25, SILVER: 0.22, GOLD: 0.19 },
+    defaultMemoryMbytes: 512,
+    compatActors: [],
+  },
+  "all-in-one-job-board-scraper": {
+    name: "all-in-one-job-board-scraper",
+    id: "3e5hxoFyQQTjDtR0A",
+    storeName: "deepmine/all-in-one-job-board-scraper",
+    title: "All-in-One Job Board Scraper",
+    platform: "Job boards",
+    method: "jobs.boards",
+    unit: "job",
+    primaryEvent: "apify-default-dataset-item",
+    events: { "apify-default-dataset-item": { title: "Job", primary: true, usd: { FREE: 0.00019, BRONZE: 0.00019, SILVER: 0.00017, GOLD: 0.00015 } } },
+    pricePer1000Usd: { FREE: 0.19, BRONZE: 0.19, SILVER: 0.17, GOLD: 0.15 },
+    defaultMemoryMbytes: 512,
+    compatActors: [],
+  },
   "reddit-scraper": {
     name: "reddit-scraper",
     id: "avf0RUdxmNzcfNrQL",
@@ -294,6 +362,34 @@ export const ACTORS: Readonly<Record<ActorName, ActorInfo>> = Object.freeze({
     pricePer1000Usd: { FREE: 0.07, BRONZE: 0.07, SILVER: 0.06, GOLD: 0.05 },
     defaultMemoryMbytes: 512,
     compatActors: ["trudax/reddit-scraper-lite", "automation-lab/reddit-scraper"],
+  },
+  "reddit-comments-scraper": {
+    name: "reddit-comments-scraper",
+    id: "ahyFINjmc7xFdFeLg",
+    storeName: "deepmine/reddit-comments-scraper",
+    title: "Reddit Comments Scraper",
+    platform: "Reddit",
+    method: "reddit.comments",
+    unit: "result",
+    primaryEvent: "apify-default-dataset-item",
+    events: { "apify-default-dataset-item": { title: "Result", primary: true, usd: { FREE: 0.00015, BRONZE: 0.00015, SILVER: 0.00013, GOLD: 0.00012 } } },
+    pricePer1000Usd: { FREE: 0.15, BRONZE: 0.15, SILVER: 0.13, GOLD: 0.12 },
+    defaultMemoryMbytes: 512,
+    compatActors: [],
+  },
+  "subreddit-scraper": {
+    name: "subreddit-scraper",
+    id: "sh3I1h9R7jsOPPUOt",
+    storeName: "deepmine/subreddit-scraper",
+    title: "Subreddit Scraper",
+    platform: "Reddit",
+    method: "reddit.subreddits",
+    unit: "result",
+    primaryEvent: "apify-default-dataset-item",
+    events: { "apify-default-dataset-item": { title: "Result", primary: true, usd: { FREE: 0.00007, BRONZE: 0.00007, SILVER: 0.00006, GOLD: 0.00005 } } },
+    pricePer1000Usd: { FREE: 0.07, BRONZE: 0.07, SILVER: 0.06, GOLD: 0.05 },
+    defaultMemoryMbytes: 512,
+    compatActors: [],
   },
   "amazon-scraper": {
     name: "amazon-scraper",
