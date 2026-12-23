@@ -174,7 +174,7 @@ test('T04 every method starts its Actor by immutable Actor ID', async () => {
   });
 });
 
-test('T05 catalog matches the 23 Actor IDs, 20 previous Actors and Dec 17 prices', () => {
+test('T05 catalog matches the 23 Actor IDs, 20 previous Actors and live prices', () => {
   assert.equal(Object.keys(ACTORS).length, 23);
   assert.equal(Object.keys(PREVIOUS_ACTORS).length, 20);
   for (const [res, method, name, id, free, business] of EXPECTED) {
@@ -215,6 +215,17 @@ test('T05 catalog matches the 23 Actor IDs, 20 previous Actors and Dec 17 prices
     const [free, business] = cells[6].replaceAll('*', '').split(' / ').map((s) => Number(s.replace('$', '')));
     const a = Object.values(ACTORS).find((x) => x.id === id);
     assert.deepEqual([a.pricePer1000Usd.FREE, a.pricePer1000Usd.GOLD], [free, business], line);
+  }
+});
+
+test('the README opening table quotes the catalog prices', () => {
+  const lead = readFileSync(new URL('../README.md', import.meta.url), 'utf8').split('## Install')[0];
+  const rows = [...lead.matchAll(/^\| [^|]+ \| `([^`]+)` \| `client\.([\w.]+)\(\)` \| \$[\d.]+ to \*\*\$([\d.]+)\*\* \| \$[\d.]+ to \*\*\$([\d.]+)\*\* \| \*\*\d+x\*\* \|$/gm)];
+  assert.equal(rows.length, 10);
+  for (const [line, previous, method, starter, business] of rows) {
+    const actor = ACTORS[PREVIOUS_ACTORS[previous.toLowerCase()].replacedBy];
+    assert.equal(actor.method, method, line);
+    assert.deepEqual([actor.pricePer1000Usd.BRONZE, actor.pricePer1000Usd.GOLD], [Number(starter), Number(business)], line);
   }
 });
 

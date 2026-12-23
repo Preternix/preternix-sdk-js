@@ -97,6 +97,10 @@ export interface GoogleMapsReviewsInput {
   readonly reviewsEndDate?: string;
   /** Default: "". */
   readonly reviewsFilterString?: string;
+  /** From 0 to 5. */
+  readonly reviewsMaxStars?: number;
+  /** From 0 to 5. */
+  readonly reviewsMinStars?: number;
   readonly searchStringsArray?: readonly InputItem[];
   readonly locationQuery?: string;
   /** Default: 20. Minimum 0. */
@@ -182,6 +186,8 @@ export interface InstagramReelsSearchInput {
   /** Default: true. */
   readonly includeVideoUrl?: boolean;
   readonly keywordMatchMode?: "smart" | "exact";
+  /** Default: "auto". */
+  readonly outputFormat?: string;
   readonly query?: string;
   readonly queries?: readonly InputItem[];
   readonly username?: string | readonly InputItem[];
@@ -301,6 +307,8 @@ export interface TikTokScrapeInput {
   readonly maxProfilesPerQuery?: number;
   /** Minimum 1. */
   readonly resultsPerInput?: number;
+  /** Default: false. */
+  readonly includeSubtitles?: boolean;
   readonly postedAfter?: string;
   readonly postedBefore?: string;
   readonly sortOrder?: "relevance" | "mostRecent" | "mostViews" | "mostLikes";
@@ -321,8 +329,6 @@ export interface TikTokScrapeInput {
   /** Minimum 0. */
   readonly maxPostsPerAuthor?: number;
   readonly uniqueAuthors?: boolean;
-  /** Default: false. */
-  readonly includeSubtitles?: boolean;
   /** Default: 0. From 0 to 500. */
   readonly maxCommentsPerVideo?: number;
   readonly includeReplies?: boolean;
@@ -430,6 +436,11 @@ export interface TikTokCommentsInput {
   readonly postedBefore?: string;
   /** Default: false. */
   readonly excludePinnedPosts?: boolean;
+  readonly hashtags?: readonly InputItem[];
+  /** Default: 10. Minimum 1. */
+  readonly videosPerHashtag?: number;
+  /** Default: 0. Minimum 0. */
+  readonly maxItems?: number;
   /** Default: {"useApifyProxy": true}. */
   readonly proxyConfiguration?: ProxyConfiguration;
 }
@@ -532,6 +543,7 @@ export interface YouTubeCaptionsInput {
 
 /** Input of LinkedIn Jobs Scraper (`deepmine/linkedin-jobs-search`, Actor ID `0IXbIKrdAJaQ1rQVM`). */
 export interface LinkedInJobsInput {
+  readonly searchUrls?: readonly InputItem[];
   readonly keywords?: string;
   readonly location?: string;
   /** Default: "past24Hours". */
@@ -544,13 +556,12 @@ export interface LinkedInJobsInput {
   readonly includeDetails?: boolean;
   /** Default: false. */
   readonly fastMode?: boolean;
-  /** Default: false. */
+  /** Default: true. */
   readonly includeCompanyDetails?: boolean;
-  readonly searchUrls?: readonly InputItem[];
   /** Default: "relevance". */
-  readonly sortBy?: "relevance" | "newest";
+  readonly sortBy?: "relevance" | "newest" | "relevant" | "recent";
   readonly employmentTypes?: readonly ("Full-time" | "Part-time" | "Contract" | "Temporary" | "Internship" | "Volunteer" | "Other")[];
-  readonly experienceLevels?: readonly ("Internship" | "Entry level" | "Associate" | "Mid-Senior level" | "Director" | "Executive" | "Not Applicable")[];
+  readonly experienceLevels?: readonly ("Internship" | "Entry level" | "Associate" | "Mid-Senior level" | "Director" | "Executive" | "Not Applicable" | "1" | "2" | "3" | "4" | "5" | "6")[];
   readonly workplaceTypes?: readonly ("On-site" | "Hybrid" | "Remote")[];
   readonly industries?: readonly InputItem[];
   readonly minSalary?: string;
@@ -583,6 +594,8 @@ export interface LinkedInJobsInput {
   readonly monitorName?: string;
   readonly monitorFirstRun?: "deliver" | "baseline";
   readonly geoId?: string;
+  /** Default: "auto". */
+  readonly outputCompatibility?: "auto" | "native" | "curious_coder" | "valig" | "bebity" | "kaix";
   /** Default: {"useApifyProxy": true}. */
   readonly proxyConfiguration?: ProxyConfiguration;
 }
@@ -629,8 +642,12 @@ export interface RedditSearchInput {
   readonly searches?: readonly InputItem[];
   /** Minimum 1. */
   readonly maxResults?: number;
+  /** Default: 100. From 1 to 100000. */
+  readonly maxItemsPerSource?: number;
+  /** Default: false. */
+  readonly includeComments?: boolean;
   readonly subreddits?: readonly InputItem[];
-  readonly sort?: "hot" | "new" | "top" | "rising" | "controversial" | "relevance" | "comments";
+  readonly sort?: "" | "hot" | "new" | "top" | "rising" | "controversial" | "relevance" | "comments";
   readonly time?: "hour" | "day" | "week" | "month" | "year" | "all";
   readonly users?: readonly InputItem[];
   /** Default: ["profile", "posts", "comments"]. */
@@ -646,14 +663,12 @@ export interface RedditSearchInput {
   readonly matchMode?: "any" | "all" | "phrase";
   /** Default: false. */
   readonly maximizeCoverage?: boolean;
-  /** Default: false. */
-  readonly includeComments?: boolean;
   /** Default: 100. From 1 to 100000. */
   readonly maxCommentsPerPost?: number;
   /** Default: 10. From 1 to 10. */
   readonly commentDepth?: number;
   /** Default: "confidence". */
-  readonly commentSort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa";
+  readonly commentSort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa" | "best";
   readonly nestedComments?: boolean;
   /** Default: false. */
   readonly commentContextMode?: boolean;
@@ -681,8 +696,6 @@ export interface RedditSearchInput {
   readonly includeSentiment?: boolean;
   /** Default: false. */
   readonly includeLeadIntent?: boolean;
-  /** Default: 100. From 1 to 100000. */
-  readonly maxItemsPerSource?: number;
   /** Default: false. */
   readonly fastMode?: boolean;
   /** Default: false. */
@@ -690,7 +703,7 @@ export interface RedditSearchInput {
   /** Default: false. */
   readonly onlyNewPosts?: boolean;
   /** Default: "standard". */
-  readonly outputFormat?: "standard" | "rag_markdown" | "default" | "jsonl-finetune";
+  readonly outputFormat?: "standard" | "rag_markdown" | "default" | "jsonl-finetune" | "auto" | "native" | "trudax" | "rag-markdown";
   /** Default: true. */
   readonly includeCommunityRules?: boolean;
   readonly includeCommunityInfo?: boolean;
@@ -789,7 +802,7 @@ export interface AmazonProductsInput {
   /** Default: "www.amazon.com". */
   readonly domain?: string;
   /** Default: "featured". */
-  readonly sort?: "featured" | "price-asc" | "price-desc" | "avg-review" | "newest" | "best-sellers";
+  readonly sort?: "featured" | "price-asc" | "price-desc" | "avg-review" | "newest" | "best-sellers" | "relevance" | "price-low-to-high" | "price-high-to-low" | "avg-customer-review" | "newest-arrivals";
   /** Default: true. */
   readonly includeSponsored?: boolean;
   readonly minRating?: "4.5" | "4" | "3.5" | "3" | "2" | "1";
@@ -803,6 +816,8 @@ export interface AmazonProductsInput {
   readonly countryCode?: string;
   /** Default: 0. Minimum 0. */
   readonly maxProductVariantsAsSeparateResults?: number;
+  /** Default: "auto". */
+  readonly outputFormat?: string;
   /** Default: {"useApifyProxy": true}. */
   readonly proxyConfiguration?: ProxyConfiguration;
   /** Default: 9999. Minimum 1. */
@@ -872,6 +887,7 @@ export interface FacebookCommentsInput {
 
 /** Input of Facebook (Meta) Ads Library Scraper (`deepmine/meta-ad-library`, Actor ID `wzZZyjZ3cBiGxpCix`). */
 export interface MetaAdsSearchInput {
+  readonly startUrls?: readonly InputItem[];
   readonly searchQueries?: readonly InputItem[];
   readonly advertisers?: readonly InputItem[];
   /** Default: "ALL". */
@@ -890,11 +906,9 @@ export interface MetaAdsSearchInput {
   readonly includeTotalActiveAds?: boolean;
   /** Default: false. */
   readonly onlyTotal?: boolean;
-  readonly startUrls?: readonly InputItem[];
   readonly adIds?: readonly InputItem[];
   /** Default: "impressions". */
   readonly sortBy?: string;
-  /** Default: "active". */
   readonly activeStatus?: string;
   /** Default: "all". */
   readonly mediaType?: string;
@@ -907,8 +921,11 @@ export interface MetaAdsSearchInput {
   readonly exactPhrase?: boolean;
   readonly dateFrom?: string;
   readonly dateTo?: string;
+  /** Default: "auto". */
+  readonly outputFormat?: string;
   /** Default: {"useApifyProxy": true}. */
   readonly proxyConfiguration?: ProxyConfiguration;
+  readonly monitorHistoryStore?: string;
 }
 
 /** Input of Google Search Scraper (`deepmine/google-search-scraper`, Actor ID `uc5ZtP1Rj3ehlCb5K`). */

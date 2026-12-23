@@ -1,7 +1,7 @@
 {
   "name": "@preternix/sdk",
-  "version": "1.0.1",
-  "description": "Call 17 Apify Actors from TypeScript or JavaScript with typed inputs, per-run spend caps and paginated results. No runtime dependencies.",
+  "version": "1.0.2",
+  "description": "Call 23 Apify Actors from TypeScript or JavaScript with typed inputs, per-run spend caps and paginated results. No runtime dependencies.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
