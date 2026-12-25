@@ -443,6 +443,8 @@ export interface TikTokCommentsInput {
   readonly maxItems?: number;
   /** Default: {"useApifyProxy": true}. */
   readonly proxyConfiguration?: ProxyConfiguration;
+  /** Default: "auto". */
+  readonly outputFormat?: string;
 }
 
 /** Input of YouTube Scraper (`deepmine/youtube-scraper`, Actor ID `5VwXmeTWZgeo0fxXf`). */

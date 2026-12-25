@@ -54,7 +54,7 @@ const EXPECTED = [
   ['reddit', 'comments', 'reddit-comments-scraper', 'ahyFINjmc7xFdFeLg', 0.15, 0.12],
   ['reddit', 'subreddits', 'subreddit-scraper', 'sh3I1h9R7jsOPPUOt', 0.07, 0.05],
   ['amazon', 'products', 'amazon-scraper', 'GsN8igy4o34xIpKM8', 0.25, 0.19],
-  ['facebook', 'posts', 'facebook-posts-scraper', 'XGivOUAkUfVQgA5h9', 0.69, 0.49],
+  ['facebook', 'posts', 'facebook-posts-scraper', 'XGivOUAkUfVQgA5h9', 0.45, 0.34],
   ['facebook', 'comments', 'facebook-comments-scraper', 'zr30S8WDFvgRPbIBF', 0.15, 0.12],
   ['metaAds', 'search', 'meta-ad-library', 'wzZZyjZ3cBiGxpCix', 0.13, 0.1],
   ['googleSearch', 'search', 'google-search-scraper', 'uc5ZtP1Rj3ehlCb5K', 0.18, 0.12],

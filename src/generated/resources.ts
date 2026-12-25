@@ -143,7 +143,7 @@ export interface AmazonResource {
 export interface FacebookResource {
   /**
    * Runs Facebook Posts Scraper (`deepmine/facebook-posts-scraper`) by its immutable Actor ID `XGivOUAkUfVQgA5h9`.
-   * Price per 1,000 post rows: $0.69 on the Free plan, $0.49 on Business.
+   * Price per 1,000 post rows: $0.45 on the Free plan, $0.34 on Business.
    */
   posts(input?: FacebookPostsInput, options?: CallOptions<"facebook-posts-scraper">): Promise<Run<DatasetItem>>;
   /**
